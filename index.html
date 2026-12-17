@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio | Nayanka Eveillard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --background: #f3f6fb;
+    --white: #ffffff;
+    --blue: #5478b8;
+    --blue-light: #eaf0fa;
+    --purple: #8875bb;
+    --text: #252b38;
+    --muted: #737d8e;
+    --border: #e7ebf2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* STRUCTURE PRINCIPALE */
+
+.layout {
+    max-width: 1400px;
+    margin: auto;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 24px;
+    padding: 24px;
+}
+
+/* COLONNE GAUCHE */
+
+.sidebar {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px 24px;
+    height: calc(100vh - 48px);
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e7eafa, #eee6f8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 23px;
+}
+
+.sidebar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.sidebar .subtitle {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #9aa2b0;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* CONTENU DROIT */
+
+.main {
+    min-width: 0;
+}
+
+.topbar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 17px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+/* ACCUEIL */
+
+.hero {
+    min-height: 285px;
+    padding: 42px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #e9effa, #e8e7f5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.hero-content {
+    max-width: 610px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 53px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h2 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: #626e81;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 570px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 45px;
+    font-size: 115px;
+    color: #ffffff;
+    opacity: .65;
+}
+
+/* CARTES */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.about-card {
+    margin-bottom: 22px;
+}
+
+.section-title {
+    margin: 35px 0 18px;
+}
+
+.section-title .eyebrow {
+    margin-bottom: 8px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+/* COMPÉTENCES */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.skill {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 20px;
+    transition: .25s;
+}
+
+.skill:hover {
+    transform: translateY(-3px);
+    border-color: #cbd7ec;
+}
+
+.skill-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--blue-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.skill h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.skill p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* OUTILS */
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.tool {
+    padding: 10px 15px;
+    background: var(--blue-light);
+    color: #5474a8;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* À PROPOS */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.about-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.about-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.about-box p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* PARCOURS */
+
+.progress-card {
+    background: linear-gradient(120deg, #e9effa, #e9e8f6);
+    border-radius: 20px;
+    padding: 27px;
+    margin-top: 18px;
+}
+
+.progress-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.progress-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #626e81;
+}
+
+/* OBJECTIF */
+
+.objective {
+    margin-top: 18px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.objective h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.objective p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #9aa2b0;
+    font-size: 10px;
+    padding: 25px 0 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 230px 1fr;
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .sidebar {
+        padding: 22px 16px;
+    }
+
+    .hero {
+        padding: 30px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+        height: auto;
+    }
+
+    .sidebar-footer {
+        margin-top: 15px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .skills,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- PROFIL À GAUCHE -->
+
+    <aside class="sidebar">
+
+        <div class="avatar">👩🏻‍💻</div>
+
+        <h1>Nayanka<br>Sahika Jessie<br>Eveillard</h1>
+
+        <div class="subtitle">
+            Élève · Passionnée de technologie
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="info-label">Établissement</div>
+        <div class="info-value">Collège Catts Pressoir</div>
+
+        <div class="info-label">Classe</div>
+        <div class="info-value">Secondaire 4</div>
+
+        <div class="info-label">Date de naissance</div>
+        <div class="info-value">6 mai 2008</div>
+
+        <div class="info-label">Âge</div>
+        <div class="info-value">18 ans</div>
+
+        <div class="divider"></div>
+
+        <div class="info-label">Formation</div>
+        <div class="info-value">Cisco Networking Academy</div>
+
+        <div class="info-label">Domaine en cours d'études</div>
+        <div class="info-value">Introduction à l'IA moderne</div>
+
+        <div class="sidebar-footer">
+            Portfolio personnel<br>
+            2026 · Haïti
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU À DROITE -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="brand">
+                NAYANKA<span>.</span>
+            </div>
+
+            <nav>
+                <a href="#accueil">Accueil</a>
+                <a href="#competences">Compétences</a>
+                <a href="#apropos">À propos</a>
+            </nav>
+
+        </header>
+
+
+        <!-- ACCUEIL -->
+
+        <section id="accueil">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        Portfolio personnel
+                    </div>
+
+                    <h2>
+                        Bienvenue dans<br>
+                        mon <span>univers.</span>
+                    </h2>
+
+                    <p>
+                        Salut ! Je suis Nayanka Sahika Jessie Eveillard,
+                        élève au Collège Catts Pressoir et actuellement
+                        en formation avec Cisco Networking Academy.
+                        Ce portfolio présente mon parcours, mes
+                        connaissances et mon évolution dans le domaine
+                        des nouvelles technologies.
+                    </p>
+
+                </div>
+
+                <div class="hero-decoration">✦</div>
+
+            </div>
+
+
+            <article class="card about-card">
+
+                <h3>Un peu sur moi</h3>
+
+                <p>
+                    Je suis une élève intéressée par les nouvelles
+                    technologies, l'apprentissage et la découverte
+                    de nouveaux domaines. Je m'intéresse particulièrement
+                    à l'intelligence artificielle et à ses applications.
+                    En parallèle de cet intérêt pour le numérique,
+                    j'envisage également une carrière dans le domaine
+                    médical, avec le souhait de devenir cardiologue.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- COMPÉTENCES -->
+
+        <section id="competences">
+
+            <div class="section-title">
+
+                <div class="eyebrow">Mon savoir-faire</div>
+                <h2>Compétences</h2>
+
+            </div>
+
+
+            <div class="skills">
+
+                <article class="skill">
+                    <div class="skill-icon">🤖</div>
+                    <h3>Intelligence artificielle</h3>
+                    <p>
+                        Utilisation régulière des outils d'IA
+                        pour apprendre, rechercher, analyser
+                        et développer des idées.
+                    </p>
+                </article>
+
+                <article class="skill">
+                    <div class="skill-icon">💬</div>
+                    <h3>ChatGPT et Gemini</h3>
+                    <p>
+                        Utilisation de ces assistants pour
+                        accompagner mes études, mes recherches
+                        et mes apprentissages.
+                    </p>
+                </article>
+
+                <article class="skill">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Machine Learning</h3>
+                    <p>
+                        Connaissance des principes fondamentaux
+                        de l'apprentissage automatique, des
+                        données et des algorithmes.
+                    </p>
+                </article>
+
+                <article class="skill">
+                    <div class="skill-icon">👁️</div>
+                    <h3>Computer Vision</h3>
+                    <p>
+                        Découverte de la détection d'objets,
+                        de la recherche de similarités,
+                        de la segmentation et de l'OCR.
+                    </p>
+                </article>
+
+                <article class="skill">
+                    <div class="skill-icon">🔎</div>
+                    <h3>Recherche numérique</h3>
+                    <p>
+                        Recherche, consultation et organisation
+                        d'informations à l'aide d'outils
+                        numériques.
+                    </p>
+                </article>
+
+                <article class="skill">
+                    <div class="skill-icon">⌨️</div>
+                    <h3>Communication avec l'IA</h3>
+                    <p>
+                        Formulation d'instructions précises
+                        et adaptation des paramètres pour
+                        obtenir des résultats pertinents.
+                    </p>
+                </article>
+
+            </div>
+
+
+            <div class="section-title">
+                <div class="eyebrow">Environnement numérique</div>
+                <h2>Outils utilisés</h2>
+            </div>
+
+            <div class="card">
+                <div class="tools">
+                    <span class="tool">ChatGPT</span>
+                    <span class="tool">Google Gemini</span>
+                    <span class="tool">Cisco Networking Academy</span>
+                    <span class="tool">Outils numériques</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- À PROPOS -->
+
+        <section id="apropos">
+
+            <div class="section-title">
+
+                <div class="eyebrow">Mon évolution</div>
+                <h2>À propos</h2>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <article class="about-box">
+
+                    <h3>Mon parcours</h3>
+
+                    <p>
+                        J'ai commencé à développer mon intérêt
+                        pour les nouvelles technologies à travers
+                        leur utilisation dans mes activités
+                        quotidiennes et scolaires. Mon inscription
+                        à Cisco Networking Academy représente
+                        une nouvelle étape dans cet apprentissage.
+                    </p>
+
+                </article>
+
+
+                <article class="about-box">
+
+                    <h3>Ma formation actuelle</h3>
+
+                    <p>
+                        Je suis actuellement la formation
+                        Introduction à l'IA moderne. Elle me permet
+                        d'explorer les fondements de l'intelligence
+                        artificielle, le Machine Learning et
+                        différentes applications de la Computer Vision.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <div class="progress-card">
+
+                <h3>Mon évolution et mes perspectives</h3>
+
+                <p>
+                    Je compte poursuivre mon apprentissage
+                    avec Cisco Networking Academy afin d'élargir
+                    progressivement mes connaissances et mes
+                    compétences. Je souhaite également apprendre
+                    à concevoir mes propres sites web, enrichir
+                    mon portfolio et partager mon évolution.
+                    Cette démarche représente pour moi une
+                    occasion de progresser, de gagner en
+                    autonomie et de développer mes compétences
+                    pour mon épanouissement personnel.
+                </p>
+
+            </div>
+
+
+            <div class="objective">
+
+                <h3>Une démarche d'apprentissage continu</h3>
+
+                <p>
+                    Mon objectif est de continuer à apprendre,
+                    à explorer de nouvelles possibilités
+                    technologiques et à transformer mes
+                    connaissances en compétences concrètes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 Nayanka Sahika Jessie Eveillard · Portfolio personnel
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
